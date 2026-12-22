@@ -1,0 +1,11 @@
+name = "integral_arc_docbuild"
+version = "0.1.0"
+
+[[require]]
+name = "doc-gen4"
+git = "https://github.com/leanprover/doc-gen4"
+rev = "43c98922de00e9f215d2f3fe027cd2f99873212f"
+
+[[require]]
+name = "integral_arc"
+path = ".."

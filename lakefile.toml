@@ -1,0 +1,35 @@
+name = "integral_arc"
+defaultTargets = ["IntegralARC"]
+
+[[require]]
+name = "Stacks"
+git = "https://github.com/AxiomMath/Stacks"
+rev = "0fda22615cc667db43a1f335ab21abba659c976e"
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "92ac5b105c40dbce136526a6fc8256d5ea58f558"
+
+[[lean_lib]]
+name = "IntegralARC"
+globs = ["IntegralARC", "IntegralARC.*"]
+leanOptions.autoImplicit = false
+leanOptions.relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+leanOptions.autoImplicit = false
+leanOptions.relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+leanOptions.autoImplicit = false
+leanOptions.relaxedAutoImplicit = false

@@ -1,0 +1,47 @@
+<p class="eyebrow">Selected Lean declarations</p>
+<h1>Reusable arguments</h1>
+<p class="intro">These lemmas separate the homological algebra from the construction
+of a particular orbit.</p>
+<div class="reading">
+<h2 id="stable">Stable Hom on a finite line</h2>
+<p>Write |X| for the derived image of a finite line module X over a field.
+Assume Ext¹ from X to finite acyclic modules vanishes and |X| has no maps
+to the regular DG module. A map from X dies in the derived category exactly
+when it factors through a projective. Its obstruction to lifting through a
+free presentation is detected in degree one.</p>
+{{decl:Line.StableEndBridge|Line.stableHomEquivDerived}}
+{{decl:Endomorphism.StableCharacter|Endomorphism.stableHomCongr}}
+<h2 id="endomorphism">Restriction to a corner</h2>
+<p>For V = A ⊕ M write B = End<sub>A</sub>(V)<sup>op</sup> and let e project onto A.
+The right adjoint of X ↦ eX is Hom<sub>A</sub>(V,−). Evaluation makes the
+counit invertible. Vanishing of positive Ext from V and eX into Y gives the
+corresponding vanishing from X into Hom<sub>A</sub>(V,Y).</p>
+{{decl:Endomorphism.Corner|Endomorphism.CornerE.adj}}
+{{decl:Endomorphism.BuchweitzGrade|Endomorphism.CornerE.ext_coind_of_corner}}
+<h2 id="basechange">Scalar extension of lattices</h2>
+<p>One free presentation controls both the comparison on Hom and the
+descent of Ext vanishing from the prime fields. For ascent to an arbitrary
+commutative base it suffices to have vanishing in two adjacent degrees.</p>
+{{decl:BaseChange.Hom|BaseChange.homBaseChange_of_ext_one}}
+{{decl:BaseChange.ExtDescent|BaseChange.ext_int_of_zmod}}
+{{decl:BaseChange.ExtDescent|BaseChange.ext_baseMod_of_int}}
+<h2 id="pushout">Ext from a pushout</h2>
+<p>Given a short exact presentation with first map (f,−g), consider
+the difference of restrictions on Ext. Surjectivity in degree n and
+injectivity in degree n + 1 imply vanishing for the quotient in degree n + 1.</p>
+{{decl:Endomorphism.PushoutExt|Endomorphism.PushoutExt.ext_succ}}
+{{decl:Endomorphism.WedgePresentation|Endomorphism.Wedge.presentation_shortExact}}
+<h2 id="applications">The symmetric extension</h2>
+<p>For a lattice Z over Δ, let D denote integral duality. The lift
+Z ⊕ D Hom<sub>Δ</sub>(Z,Δ) to the trivial extension carries a free
+presentation to a free presentation when Ext¹(Z,Δ) vanishes.</p>
+{{decl:Applications.SymmetricTransfer|Applications.TildeMod.ext_succ_iff}}
+{{decl:Applications.DominantDimension|Applications.tachikawaOne_of_symmetric_selfOrthogonal}}
+<h2 id="orbit">Geometry and the orbit</h2>
+<p>The two composites of the successor and its predecessor are isomorphic
+to the identity. A single shift construction preserves the condition
+on endomorphisms of the first mark.</p>
+{{decl:Crossing.SuccEquiv|Crossing.p1SuccEquiv}}
+{{decl:Kernel.StabEndpoint|Kernel.ShiftOrbitData.exists_returningOrbit}}
+{{decl:Line.StableEndBridge|Line.StrictIntegralReturningOrbit.exists_integral_infiniteGrade}}
+</div>

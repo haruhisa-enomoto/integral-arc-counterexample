@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "IntegralARC.Challenge.integralAugmentedRefutation",
+    "IntegralARC.Challenge.commRingRefutation",
+    "IntegralARC.Challenge.finiteFieldRefutation",
+    "IntegralARC.Challenge.symmetricTachikawaRefutation"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

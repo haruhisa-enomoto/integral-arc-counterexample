@@ -1,0 +1,142 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Counterexamples to the Auslander–Reiten conjecture over every commutative ring"
+  description: >-
+    For researchers in representation theory and homological algebra.
+    One augmented ring Δ, free of finite rank over the integers, gives a
+    counterexample to the Auslander–Reiten conjecture over every nonzero
+    commutative ring R. The rank-one augmentation module over R ⊗ Δ has
+    endomorphism ring R, infinite projective dimension, vanishing positive
+    self-Ext and vanishing Ext into the regular module in every degree
+    including zero. Over fields it is injective and simple. Two further
+    statements give finite free counterexamples over all nonzero commutative
+    rings and finite-dimensional counterexamples over every finite field.
+    A symmetric integral algebra Σ has an augmentation module S which
+    remains self-orthogonal of infinite projective dimension over each such
+    base and simple over fields. The opposite of End_Σ(Σ ⊕ S) has field
+    fibres of infinite dominant dimension. They are non-self-injective and
+    all positive Ext groups from the dual regular module to the regular
+    module vanish. These are the two conclusions concerning Tachikawa's
+    conjectures.
+  authors: ["Haruhisa Enomoto"]
+  responsible_maintainers: ["Haruhisa Enomoto"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.RT", "math.RA", "math.KT"]
+  msc2020: ["16E30", "16G10", "16E45", "16E10", "16D50"]
+
+sources:
+  - title: "An integral counterexample to the Auslander–Reiten conjecture"
+    authors: ["Haruhisa Enomoto"]
+    type: "paper"
+    location: >-
+      Unpublished manuscript, Round 1 revision of 17 December 2026,
+      paper/integral-arc-counterexample/main.tex in the author's research
+      repository at 936e858e40b24bd5810383458baacf058699af46. TeX and PDF
+      hashes are in docs/MANUSCRIPT.md.
+    relationship: "formalizes"
+    note: >-
+      Theorem A and Corollary B, with the two ARC consequences in the
+      introduction. The proof uses a twisted complex for the inverse in
+      Proposition 3.9, a pushout for the wedge and a scalar summand of
+      an endomorphism algebra for the final augmentation.
+    author_endorsement: "participated"
+
+related_formalizations:
+  - id: "git:936e858e40b24bd5810383458baacf058699af46:formalization/finite_field_arc"
+    relationship: "adapts"
+    note: >-
+      The maintainer's earlier six-vertex formalization in the same private
+      research repository supplies parts of the DG, kernel, finite line and
+      base change libraries. Further files derive from revision
+      05a0b3ca6a971f68d3c2c5e0f2ec1f6df35be3ce. The eight-vertex
+      construction here uses graph diagrams on the projective line.
+      See VENDORED.md and verification/module-origins.json.
+  - id: "https://github.com/AxiomMath/Stacks"
+    relationship: "adapts"
+    note: >-
+      The proof uses this library for dg modules, derived tensor products and
+      compactness, at development commit
+      0fda22615cc667db43a1f335ab21abba659c976e.
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "adapts"
+    note: >-
+      The proof uses path algebras of quivers and their resolutions, at
+      development commit f98bd9c3c208db35fc8f57a4d28b8c152fb83008. One module
+      is ported. See VENDORED.md.
+
+status:
+  scope: >-
+    Challenge.lean imports only Mathlib and gives the four compared
+    statements for left modules. Theorem A includes the degree-zero
+    vanishing and injective simplicity over fields. The two ARC consequences
+    concern every nonzero commutative ring and every finite field.
+    Corollary B includes the symmetric example and all three properties
+    of the fibres of the opposite endomorphism algebra over every field.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5", "GPT-6"]
+      framework: "Claude Code and OpenAI Codex"
+      tool_setup: >-
+        Local Lean compiler and toolchain checkers. Python prepared finite
+        identities, which are verified by kernel evaluation. The early
+        commits before 19 December 2026 do not identify all models.
+      prompting_notes: >-
+        The author directed the formalization, requested standard axioms
+        and asked for simpler proofs and a package ready for verification.
+  notes: >-
+    The formalization was written by AI coding agents under the author's
+    direction. The recorded work spans 17–23 December 2026. No complete
+    accounting of compute time or cost is available.
+
+fidelity:
+  divergences: >-
+    The manuscript uses right modules. Lean uses left modules and takes
+    Γ isomorphic to the opposite of the endomorphism ring of Σ ⊕ S.
+    The statement for Corollary B is existential. Its proof takes Σ to
+    be the trivial extension of the witness to Theorem A. Infinite dominant
+    dimension is expressed by an injective resolution with finitely
+    generated projective terms. The equivalence with the minimal-resolution
+    convention in finite dimension is explained in docs/PAPER-CORRESPONDENCE.md
+    and is outside the compared statements. The wedge argument is specialized
+    to the augmentation line. Theorem C (Theorem 6.5), Corollary 6.1 and
+    the Betti-number growth in Theorem 4.10 are outside the formalization.
+
+review:
+  status: "unreviewed"
+  notes: >-
+    No independent human review has been recorded. No priority claim is made.
+
+alignment:
+  namespace: "IntegralARC"
+  statements:
+    - source: "An integral counterexample to the Auslander–Reiten conjecture, Theorem A"
+      lean: "IntegralARC.Challenge.integralAugmentedRefutation"
+      module: "Challenge"
+      status: "proved"
+      note: "Proved in Solution.lean from IntegralARC.integralAugmentedRefutation."
+    - source: "An integral counterexample to the Auslander–Reiten conjecture, introduction (every nonzero commutative ring)"
+      lean: "IntegralARC.Challenge.commRingRefutation"
+      module: "Challenge"
+      status: "proved"
+      note: "A consequence of Theorem A."
+    - source: "An integral counterexample to the Auslander–Reiten conjecture, introduction (every finite field)"
+      lean: "IntegralARC.Challenge.finiteFieldRefutation"
+      module: "Challenge"
+      status: "proved"
+      note: "A consequence of the statement for commutative rings."
+    - source: "An integral counterexample to the Auslander–Reiten conjecture, Corollary B"
+      lean: "IntegralARC.Challenge.symmetricTachikawaRefutation"
+      module: "Challenge"
+      status: "proved"
+      note: "Proved in Solution.lean from IntegralARC.symmetricTachikawaRefutation."
+
+acknowledgements: "Lean, Mathlib, Tau Ceti and the Stacks Lean project."

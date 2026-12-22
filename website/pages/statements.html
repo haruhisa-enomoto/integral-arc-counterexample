@@ -1,0 +1,41 @@
+<p class="eyebrow">Scope of the comparison</p>
+<h1>Four statements</h1>
+<p class="intro">Write X<sub>R</sub> = R ⊗<sub>ℤ</sub> X. All modules here
+are left modules. Each result has its own declaration in
+<a href="sources/Challenge.lean.html">Challenge.lean</a>, which imports only Mathlib.</p>
+<div class="reading">
+<h2 id="theorem-a">Theorem A</h2>
+<p>There exists an augmented ring Δ → ℤ, free of finite rank over ℤ.
+For every nonzero commutative ring R, let S<sub>R</sub> be R with the
+action through the induced augmentation Δ<sub>R</sub> → R.</p>
+<ul>
+<li>Its endomorphism ring is R and its projective dimension is infinite.</li>
+<li>Ext<sup>i</sup>(S<sub>R</sub>, S<sub>R</sub>) vanishes for i &gt; 0.</li>
+<li>Ext<sup>i</sup>(S<sub>R</sub>, Δ<sub>R</sub>) vanishes for i ≥ 0, including Hom.</li>
+<li>Over a field the module is simple and injective.</li>
+</ul>
+{{theorem:integralAugmentedRefutation}}
+<h2 id="commutative-rings">Every nonzero commutative ring</h2>
+<p>There is an algebra with a nonprojective module satisfying both
+positive Ext vanishings over each such base. The algebra and the module
+are both finite free over the base.</p>
+{{theorem:commRingRefutation}}
+<h2 id="finite-fields">Every finite field</h2>
+<p>There is a finite-dimensional algebra with a finitely generated
+nonprojective module satisfying both positive Ext vanishings over each finite field.</p>
+{{theorem:finiteFieldRefutation}}
+<h2 id="corollary-b">Corollary B</h2>
+<p>A finite free symmetric ring Σ over ℤ has a rank-one augmentation
+module S. Over every nonzero commutative base, S<sub>R</sub> is
+self-orthogonal of infinite projective dimension. It is simple over fields.</p>
+<p>Let Γ = End<sub>Σ</sub>(Σ ⊕ S)<sup>op</sup>. Over every field k,
+Γ<sub>k</sub> has infinite dominant dimension and is not self-injective.
+Positive Ext from its vector-space dual to its regular module vanishes.
+The proof constructs Σ as the trivial extension of Δ from Theorem A.</p>
+{{theorem:symmetricTachikawaRefutation}}
+<h2>Comparison with the manuscript</h2>
+<p>The right-module convention in the manuscript accounts for the opposite
+ring above. Theorem C, Corollary 6.1 and the growth of Betti numbers in
+Theorem 4.10 lie outside this formalization.</p>
+<a class="arrow" href="correspondence.html">See the statement-by-statement correspondence →</a>
+</div>

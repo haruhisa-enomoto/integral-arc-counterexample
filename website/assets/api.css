@@ -1,0 +1,11 @@
+/* Let long Lean names wrap within the declaration on narrow screens. */
+@media screen and (max-width: 880px) {
+  main {overflow-wrap: anywhere}
+  .decl > div {overflow-wrap: anywhere}
+  .decl_header {padding-left: 2ch; text-indent: -2ch; font-size: .84rem}
+  .decl_type {margin-left: 1ch}
+  .decl_name .break_within {word-break: normal; overflow-wrap: anywhere}
+  .mod_doc pre {overflow: auto}
+  #autocomplete_results {max-width: calc(100vw - 2ex)}
+  .decl_header:not(:hover) .impl_arg {color: var(--text-color); opacity: .77}
+}

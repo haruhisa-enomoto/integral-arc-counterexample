@@ -1,0 +1,122 @@
+:root {
+  color-scheme: light;
+  --paper: #fcfcf8;
+  --ink: #1e3037;
+  --muted: #53676b;
+  --accent: #066654;
+  --rule: #cbd5cd;
+  --tint: #e6f2ec;
+  --serif: "Iowan Old Style", "Charter", "Georgia", "Times New Roman", serif;
+  --sans: Inter, "Segoe UI", system-ui, sans-serif;
+}
+* {box-sizing: border-box}
+[hidden] {display: none !important}
+body {margin: 0 auto; width: min(72rem, 92%); font: 1.04rem/1.7 var(--sans); background: var(--paper); color: var(--ink)}
+a {color: var(--accent); text-underline-offset: .22em; text-decoration-thickness: .06em}
+a:hover {text-decoration-thickness: .13em}
+:focus-visible {outline: 3px solid #be6731; outline-offset: 4px}
+.skip {position: absolute; top: -8rem; padding: .6rem 1rem; background: white}
+.skip:focus {top: .2rem}
+header, footer, .brand, nav, .search {display: flex; align-items: center; flex-wrap: wrap}
+header, footer {justify-content: space-between; gap: 1rem; padding: 1.4rem 0}
+header {border-bottom: 1px solid var(--rule)}
+.brand {gap: .65rem; text-decoration: none; color: var(--ink); font: bold 1.45rem var(--serif)}
+.brand span {color: var(--accent); font: 2.1rem/1 var(--serif)}
+nav {gap: .4rem 1.6rem}
+nav a {font-size: .92rem; text-decoration: none; color: var(--muted); padding: .3rem 0}
+nav a[aria-current], nav a:hover {color: var(--accent); box-shadow: inset 0 -2px var(--accent)}
+footer {margin-top: 4.2rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .87rem}
+main {padding-top: clamp(2.2rem, 5vw, 4.6rem); min-height: 70vh}
+h1, h2, h3, strong, .formula, .equation {font-family: var(--serif)}
+h1, h2, h3 {font-weight: 500; line-height: 1.12; text-wrap: pretty}
+h1 {font-size: clamp(2.6rem, 5vw, 4.4rem); letter-spacing: -.035em; margin: 0 0 1.7rem; max-width: 20ch}
+h2 {font-size: clamp(1.7rem, 4vw, 2.25rem); margin: 2.8rem 0 1rem; letter-spacing: -.02em}
+h3 {font-size: 1.5rem}
+strong {font-size: 1.09em}
+p {margin: 0 0 1.2rem}
+footer p {margin: 0}
+li {margin: .4rem 0}
+li p {margin: 0}
+sup, sub {line-height: 0}
+.eyebrow {font: 650 .78rem/1.4 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.4rem}
+.intro {font: 1.4rem/1.52 var(--serif); max-width: 50ch; color: #3f5154}
+.hero {display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(19rem, 1fr); gap: 7%; align-items: center}
+.author {font-size: .94rem; color: var(--muted); margin: 1.7rem 0 0}
+.result {padding: clamp(1.3rem, 2.8vw, 2.2rem); background: var(--tint); border-top: 3px solid var(--accent)}
+.result p:not(.eyebrow) {font-size: .96rem}
+.equation {font-size: 2.6rem; margin: -.5rem 0 .6rem; color: var(--accent)}
+.formula {display: flex; align-items: baseline; font-size: 1.4rem; line-height: 1.9}
+.formula small {margin-left: auto; color: var(--muted)}
+.arrow {display: inline-block; margin: 1.6rem 0 0; font: 600 .94rem/1.5 var(--sans)}
+.lead {border-top: 1px solid var(--rule); margin-top: 4.5rem; display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; padding: 2.5rem 0 1.6rem}
+.lead h2 {margin: 0}
+.lead p {max-width: 62ch}
+.links {display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem}
+.links a {border-top: 1px solid var(--rule); padding: 1.3rem 0; text-decoration: none; color: var(--muted); font-size: .98rem}
+.links a:hover, .links a:focus {border-color: var(--accent)}
+.links strong {display: block; color: var(--accent); font-size: 1.38rem; margin-bottom: .35rem}
+.links a:hover strong {text-decoration: underline; text-underline-offset: .18em}
+.links span {font-family: var(--serif); float: right; margin-top: .25rem; color: var(--accent)}
+.reading {max-width: 49rem}
+.reading h1 {max-width: 24ch}
+.reading p, .reading li {overflow-wrap: anywhere}
+.proof-layout {display: grid; grid-template-columns: minmax(0, 1fr) 16.5rem; column-gap: 6%; align-items: start}
+.proof-contents {grid-column: 2; grid-row: 1; position: sticky; top: 1.4rem; border-left: 1px solid var(--rule);
+  padding: .35rem 0 .6rem 1.4rem; font-size: .94rem; max-height: calc(100vh - 3rem); overflow-y: auto}
+.proof-contents summary {font-weight: 650; cursor: pointer}
+.proof-contents ol {list-style: none; padding: 0; margin: 1rem 0}
+.proof-contents li {line-height: 1.45; padding: .34rem 0}
+.proof-contents .level-3 {padding-left: 1.25rem; font-size: .88rem}
+.proof-contents li a {text-decoration: none; color: var(--muted)}
+.proof-contents li a:hover, .proof-contents li a[aria-current] {color: var(--accent); text-decoration: underline}
+.proof-layout article {grid-column: 1; grid-row: 1; min-width: 0}
+.proof-layout :is(h2, h3) {scroll-margin-top: 1.4rem}
+@media(max-width: 960px) {
+  .proof-layout {display: block}
+  .proof-contents {position: static; background: var(--tint); border: 0; padding: .7rem 1rem; margin-bottom: 1.75rem}
+}
+code, pre, .declaration, .module-list {font: .92em/1.55 ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace}
+code {overflow-wrap: anywhere; color: #124c43}
+pre {overflow: auto; background: var(--tint); padding: 1.15rem}
+pre code {overflow-wrap: normal}
+.declaration {display: block; overflow-wrap: anywhere; margin: .7rem 0}
+.declaration::before {content: "↳ "; color: #8a4f2f}
+table {width: 100%; border-collapse: collapse; font-size: .95rem; margin-bottom: 2rem}
+th,td {text-align: left; padding: .7rem; border-bottom: 1px solid var(--rule); vertical-align: top; overflow-wrap: anywhere}
+th {background: var(--tint)}
+label {display: block; font-weight: 600; margin: 2.2rem 0 .4rem}
+.search {gap: 1rem; color: var(--muted)}
+input {font: inherit; padding: .65rem 1rem; width: min(100%, 32rem); border: 1px solid #8a9b95; border-radius: .2rem; background: white}
+.module-list {list-style: none; padding: 0; columns: 2; column-gap: 2rem}
+.module-list li {display: flex; justify-content: space-between; gap: .75rem; break-inside: avoid; border-top: 1px solid var(--rule); padding: .52rem 0; margin: 0}
+.module-list a {overflow-wrap: anywhere}
+.module-list a + a {font: .83rem/1.5 var(--sans); color: var(--muted)}
+.source {width: min(100rem, 97%)}
+.source main {padding: 1rem 0}
+.source h1 {max-width: none; font: 1.15rem/1.4 ui-monospace, monospace; overflow-wrap: anywhere; margin: 1rem 0}
+.source pre {padding: .8rem 0; background: white; font-size: .91rem; overflow-x: auto; tab-size: 2}
+.source pre span {display: inline-block; min-width: 100%}
+.source pre span:target {background: #fff2c7}
+.source pre a {display: inline-block; width: 4.8em; padding-right: 1em; text-align: right; color: var(--muted); user-select: none; text-decoration: none}
+@media(max-width: 820px) {
+  header {align-items: start; flex-direction: column}
+  nav {gap: .2rem 1.2rem}
+  .hero, .lead, .links {grid-template-columns: 1fr; gap: 1.2rem}
+  .hero {gap: 2.2rem}
+  .result {max-width: 32rem}
+  .lead {margin-top: 2.5rem}
+  .links {gap: 0}
+  .module-list {columns: 1}
+  .reading table,.wide table {display: block; overflow-x: auto}
+}
+@media(max-width: 535px) {
+  nav {width: 100%; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); justify-items: start}
+  .author a {display: block}
+}
+@media(max-width: 440px) {
+  h1 {font-size: 2.28rem; overflow-wrap: anywhere}
+  .intro {font-size: 1.23rem}
+  nav {gap: .15rem .95rem}
+  nav a {font-size: .86rem}
+  .formula {font-size: 1.32rem}
+}
