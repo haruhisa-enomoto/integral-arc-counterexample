@@ -40,7 +40,7 @@ def export_targets(prefix, config):
     return quot + config["theorem_names"] + axioms + names + config.get("definition_names", [])
 
 
-def direct_challenge(work, prefix, targets, reference, run):
+def direct_challenge(work, prefix, targets, reference):
     """Build the standalone statement without any project artifacts on LEAN_PATH."""
     packages = ROOT / ".lake/packages"
     manifest = json.loads((packages / "mathlib/lake-manifest.json").read_text(encoding="utf-8"))
@@ -74,7 +74,59 @@ def checker_command(binary, inputs, *args):
     return [*command, "--ro-bind", binary, "/checker", "--", "/checker", *args]
 
 
-def check(work, nanoda_seconds, jobs):
+def sha256(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1048576), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def selected_con_ron(binary):
+    """PalomarSubmission's checker-revisions.json overrides only con-ron for Lean 4.37.0-rc1."""
+    release = "leanprover/lean4:v4.37.0-rc2"
+    expected = "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de"
+    if binary is None:
+        try:
+            location = subprocess.check_output(
+                ["elan", "which", "con-ron"], cwd=ROOT, text=True,
+                env={**os.environ, "ELAN_TOOLCHAIN": release},
+            )
+        except (OSError, subprocess.CalledProcessError):
+            raise SystemExit(f"Run `elan toolchain install {release}` or supply --con-ron PATH.") from None
+        binary = Path(location.strip())
+    binary = binary.resolve()
+    if not binary.is_file() or not os.access(binary, os.X_OK):
+        raise SystemExit(f"Missing con-ron executable at {binary}")
+    if sha256(binary) != expected:
+        raise SystemExit(f"Unexpected con-ron digest. Expected {expected} from {release}.")
+    print(f"con-ron {release} SHA-256 {expected}", flush=True)
+    return binary
+
+
+def run(label, argv, *, cwd=ROOT, **kwargs):
+    print(f"Starting {label}", flush=True)
+    start = time.monotonic()
+    try:
+        return subprocess.run(argv, cwd=cwd, check=True, **kwargs)
+    finally:
+        print(f"{label} elapsed {time.monotonic() - start:.1f}s", flush=True)
+
+
+def build_exports(work, prefix, config, exports):
+    tools = prefix / "bin"
+    lake = tools / "lake"
+    targets = export_targets(prefix, config)
+    print(f"Exporting {len(targets)} targets.", flush=True)
+    run("Lake build", [lake, "build", "IntegralARC", "Challenge", "Solution"])
+    for role, path in exports.items():
+        with path.open("xb") as stream:
+            run(f"{role} export", [lake, "env", tools / "leanexport",
+                                  config[f"{role}_module"], "--", *targets], stdout=stream)
+    direct_challenge(work, prefix, targets, exports["challenge"])
+
+
+def check(work, args):
     config = json.loads(CONFIG.read_text(encoding="utf-8"))
     if "external_kernels" in config or "enable_nanoda" in config:
         raise SystemExit("The submitted config must leave checker selection to Palomar.")
@@ -83,35 +135,26 @@ def check(work, nanoda_seconds, jobs):
     prefix = Path(subprocess.check_output(["lean", "--print-prefix"], cwd=ROOT, text=True).strip())
     tools = prefix / "bin"
     lake = tools / "lake"
-    for name in ("lake", "leanexport", "leanchecker", "con-ron", "nanoda_bin"):
+    for name in ("lake", "leanexport", "leanchecker", "nanoda_bin"):
         if not (tools / name).is_file():
             raise SystemExit(f"Missing toolchain executable {name}")
-    targets = export_targets(prefix, config)
+    checker = selected_con_ron(args.con_ron)
+    directory = args.from_exports.resolve() if args.from_exports else work
+    exports = {role: directory / f"{role}.export" for role in ("challenge", "solution")}
+    if args.from_exports:
+        print("Saved exports only. Skipping the build and direct challenge check.", flush=True)
+    else:
+        if args.keep:
+            try:
+                work.mkdir(parents=True)
+            except FileExistsError:
+                raise SystemExit(f"Choose a new export directory. {work} already exists.") from None
+        build_exports(work, prefix, config, exports)
+    for role, path in exports.items():
+        if not path.is_file():
+            raise SystemExit(f"Missing {role} export at {path}")
+        print(f"{role} SHA-256 {sha256(path)}", flush=True)
 
-    def run(label, argv, *, cwd=ROOT, **kwargs):
-        print(f"Starting {label}", flush=True)
-        start = time.monotonic()
-        try:
-            return subprocess.run(argv, cwd=cwd, check=True, **kwargs)
-        finally:
-            print(f"{label} elapsed {time.monotonic() - start:.1f}s", flush=True)
-
-    print(f"Exporting {len(targets)} targets.", flush=True)
-    run("Lake build", [lake, "build", "IntegralARC", "Challenge", "Solution"])
-    exports = {}
-    for role in ("challenge", "solution"):
-        path = work / f"{role}.export"
-        with path.open("xb") as stream:
-            run(f"{role} export", [lake, "env", tools / "leanexport",
-                                  config[f"{role}_module"], "--", *targets], stdout=stream)
-        with path.open("rb") as stream:
-            digest = hashlib.sha256()
-            for chunk in iter(lambda: stream.read(1048576), b""):
-                digest.update(chunk)
-        print(f"{role} SHA-256 {digest.hexdigest()}", flush=True)
-        exports[role] = path
-
-    direct_challenge(work, prefix, targets, exports["challenge"], run)
     solution = exports["solution"]
     settings = work / "nanoda.json"
     settings.write_text(json.dumps({
@@ -126,7 +169,7 @@ def check(work, nanoda_seconds, jobs):
                                 "--solution-from-export", solution])
 
     def con_ron():
-        argv = checker_command(tools / "con-ron", [solution], "--jobs=2", "--verified", solution)
+        argv = checker_command(checker, [solution], "--jobs=2", "--verified", solution)
         result = run("con-ron", argv, capture_output=True, text=True)
         log = result.stdout + "\n" + result.stderr
         print(log.strip(), flush=True)
@@ -137,15 +180,20 @@ def check(work, nanoda_seconds, jobs):
     def nanoda():
         argv = checker_command(tools / "nanoda_bin", [solution, settings], settings)
         try:
-            run("NanoDa", argv, timeout=nanoda_seconds)
+            run("NanoDa", argv, timeout=args.nanoda_seconds)
         except subprocess.TimeoutExpired:
-            print(f"Advisory NanoDa check timed out after {nanoda_seconds}s.")
+            print(f"Advisory NanoDa check timed out after {args.nanoda_seconds}s.")
         else:
             print("NanoDa accepted the solution export.")
 
-    # All three read the identical, already closed export. Serial execution
-    # is the default since the large polynomial checks can use substantial RAM.
-    with ThreadPoolExecutor(max_workers=jobs) as pool:
+    # The default stops at the first error and keeps only one large checker in memory.
+    if args.jobs == 1:
+        compare()
+        con_ron()
+        print("Required local checks passed.", flush=True)
+        nanoda()
+        return
+    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         lean = pool.submit(compare)
         verified = pool.submit(con_ron)
         advisory = pool.submit(nanoda)
@@ -157,7 +205,12 @@ def check(work, nanoda_seconds, jobs):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--keep", type=Path, help="save the exports in a new directory")
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--keep", type=Path, help="save the exports in a new directory")
+    source.add_argument("--from-exports", type=Path, metavar="DIR",
+                        help="replay a saved export pair without building or checking the source")
+    parser.add_argument("--con-ron", type=Path, metavar="PATH",
+                        help="path to the pinned checker if it is not installed through elan")
     parser.add_argument("--nanoda-seconds", type=int, default=1800,
                         help="advisory runtime allowance in seconds (default 1800)")
     parser.add_argument("--jobs", type=int, choices=[1, 2, 3], default=1,
@@ -167,11 +220,10 @@ def main():
         parser.error("--nanoda-seconds must be positive")
     try:
         if args.keep:
-            args.keep.mkdir(parents=True)
-            check(args.keep.resolve(), args.nanoda_seconds, args.jobs)
+            check(args.keep.resolve(), args)
         else:
             with tempfile.TemporaryDirectory(prefix="integral-arc-") as tmp:
-                check(Path(tmp), args.nanoda_seconds, args.jobs)
+                check(Path(tmp), args)
     except subprocess.CalledProcessError as exc:
         if exc.stdout or exc.stderr:
             print(exc.stdout or "", exc.stderr or "", flush=True)

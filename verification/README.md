@@ -5,6 +5,14 @@ the four compared statements, the whole-library axiom scan and the
 independent replays. The [module inventory](module-origins.json) identifies
 the adapted sources.
 
+## 23 December 2026 · local checks
+
+Lean accepted the statements, permitted axioms and proofs for all four
+targets at `469a4b7c4`. The independent con-ron checker accepted all
+117,921 declarations. The advisory NanoDa result is pending.
+See the [dated results and original reports](2026-12-23/README.md).
+Hosted verification and registration are separate steps.
+
 ## 20 December 2026 · historical check
 
 The following results concern the earlier research checkout at commit
@@ -25,4 +33,4 @@ route and the current statements.
 The full export exposed definition bodies hidden during compilation.
 Three constructions now use opaque values with proved formulas. Large
 polynomial identities are checked in pieces, with proofs of their
-recombination. The present version needs a separate replay.
+recombination. The December 23 comparison succeeded after these changes.

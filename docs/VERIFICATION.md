@@ -21,11 +21,18 @@ for differences of convention, alternative proofs and omissions.
 
 ## Reproduce the checks
 
-Use Linux, the toolchain in `lean-toolchain`, Python 3.10 or later,
-and Git. Keep the pinned manifests. A clean checkout avoids stale embedded
-tables. From the project root run
+Use Linux, Python 3.10 or later, Git and Bubblewrap (`bwrap`). Start from
+a clean checkout and keep the pinned manifests. The proof and Lean's
+kernel use `v4.37.0-rc1`. For this toolchain the
+[Palomar checker list](https://github.com/PalomarRegistry/PalomarSubmission/blob/44e9b92236abf993fa0e97c7d01046bd661a8d61/checker-revisions.json)
+selects con-ron from `v4.37.0-rc2`. The local script verifies its SHA-256
+before running it. With elan, install the second release alongside the
+first. Only its con-ron executable is used.
+
+From the project root run
 
 ```sh
+elan toolchain install leanprover/lean4:v4.37.0-rc2
 python3 scripts/check-lean-sources.py
 python3 scripts/generate_challenge.py --check
 lake exe cache get
@@ -35,12 +42,12 @@ python3 scripts/scan_axioms.py
 ./scripts/verify-comparator.sh
 ```
 
-The last command needs Bubblewrap (`bwrap`) on the executable path and
-a real `.lake/packages` directory. These commands assume a trusted local
-checkout. The build includes proofs by evaluation and can take several
-hours. Two import chains limit the number of simultaneous large table
-checks. A successful build alone does not establish that replay fits
-in memory. The full export exposes definition bodies that an importing
+The last command needs a real `.lake/packages` directory. Without elan,
+use `--con-ron /path/to/con-ron` to supply the same pinned binary.
+These commands assume a trusted local checkout. The build includes proofs
+by evaluation and can take several hours. Two import chains limit the
+number of simultaneous large table checks. Budget memory for the replay
+as well. The full export exposes definition bodies that an importing
 module may have kept hidden.
 
 ### What each check establishes
@@ -48,9 +55,8 @@ module may have kept hidden.
 1. The source checker counts physical lines, checks module headers and
    asks the pinned Lean compiler to parse every header. It checks the
    [Tau Ceti files](../vendor/TauCeti/upstream.json) against their recorded
-   digests. The generator
-   checks the independent challenge against the statement source and
-   the four theorem declarations.
+   digests. The generator checks the independent challenge against the
+   statement source and the four theorem declarations.
 2. The first axiom script queries exactly the four comparison targets.
    The second requires every library module and all 91 included Tau Ceti
    modules to be loaded. It inspects their declarations, including private
@@ -68,13 +74,27 @@ module may have kept hidden.
    a separate Bubblewrap sandbox. A NanoDa timeout is recorded separately.
    A checker rejection fails the command.
 
+### Saving and replaying the exports
+
 By default the checkers run one at a time. On a machine with sufficient
 memory use `--jobs 2` to overlap independent checks. To retain the exports
-in a new directory and allow a longer advisory check, use
+in a new directory and allow a longer advisory check, run
 
 ```sh
 ./scripts/verify-comparator.sh --keep .build-audit/exports --nanoda-seconds 9000
 ```
+
+When both exports have been written successfully, the kernel checks can
+be repeated independently of the build.
+
+```sh
+./scripts/verify-comparator.sh --from-exports .build-audit/exports --nanoda-seconds 9000
+```
+
+This command skips the build, both exports and the direct challenge check.
+It prints the two digests. Compare them with the saved values from the
+original run. The verdict applies to those bytes. Rebuild after changing
+the source or the inputs to the build.
 
 The ten longest polynomial equations admit a separate
 [reproduction check](../scripts/lean-export/README.md). Its four inputs

@@ -1,0 +1,4 @@
+con-ron --jobs=2 --verified, stack default
+con-ron: accepted 117921 declarations (--verified)
+Checker return code 0
+con accepted

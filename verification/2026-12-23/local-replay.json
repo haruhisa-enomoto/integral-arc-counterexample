@@ -1,0 +1,62 @@
+{
+  "scope": "Local replay from saved exports",
+  "source_commit": "469a4b7c487b639c8e1882430abb826efdf4c7c1",
+  "source_tree": "81e4f371434600e259a9aa984b5739585e8009ef",
+  "lean_toolchain": "leanprover/lean4:v4.37.0-rc1",
+  "pipeline_reference": "44e9b92236abf993fa0e97c7d01046bd661a8d61",
+  "con_ron_release": "v4.37.0-rc2",
+  "con_ron_release_commit": "97c12b4b3a30da846df0acb6ea9bedffa21428ea",
+  "source_sha256": {
+    "comparator.json": "7596d0176a332e0c0633783fd047d0e4cc47fd2a9a37d10756104c940e59bb3f",
+    "lean-toolchain": "f11739c25d1640e2b3fda8a98af6d64e97d7b2b1c99840535587a9079b3afee7",
+    "Challenge.lean": "26288e36149c3e418f57ab78b477b98b3003d685042ec8b9c7ce929acec74e29",
+    "Solution.lean": "d054c6f4d1b2e5ac562847ec7294584e76f867785ba75877de6215e96b46cc2f",
+    "scripts/verify_comparator.py": "7ce2d03dc989457917fe72d3ebfde85afe27eaf1a460caddb6aa3f18a92439d2",
+    "lakefile.toml": "e93a585d27578f1d3ef04b9f374ad82a167e3df8a4449a9838ecc7ed5a931587",
+    "lake-manifest.json": "bc0e4f92eaea520581c7a49c2823257d302ca5e75e59a83f728b9172e13565d6",
+    "formalization.yaml": "06fc79aef73b601e14878a59303d5799ee2bb2ea995bd8d1528699021bdac441",
+    "vendor/TauCeti/upstream.json": "c27432eeaa22031e4aae41923fc2b6f1641ece2a094048f0f4cc9e5590b384cc"
+  },
+  "tool_sha256": {
+    "lake": "2242a9c340f63af2aab8b8475030e2fcffaa3f24a46ce6851747a797e9e6b429",
+    "leanchecker": "437c52be453b0bd769f2c9f852f4a8f1668888a8e7c50b063722e534c5993dd0",
+    "leanexport": "4f5226680a15811444273975284fcb78cf7f8e6af7afa6312ab41a5b945b8542",
+    "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+    "nanoda_bin": "5c34d6124b19dfd23c7d0377b520893cf8adec5c23fa0c809dde9e38eb201ffe"
+  },
+  "export_sha256": {
+    "challenge.export": "71fc77e410f9cb6bc918e43364ba4c1f0bbd9327e6921d42caefce3f57212abd",
+    "solution.export": "6740c58838155a154d3afeb63dd4d92eef7bccc636508abf4f6f8f13a547f6ee"
+  },
+  "export_bytes": {
+    "challenge.export": 138301525,
+    "solution.export": 5459186470
+  },
+  "lean_comparator": {
+    "started_utc": "2026-12-23T01:26:53+00:00",
+    "finished_utc": "2026-12-23T03:34:01+00:00",
+    "elapsed_s": 7628,
+    "exit_code": 0,
+    "sampled_peak_anonymous_GiB": 17.134,
+    "sampling_gaps": [
+      {
+        "from_s": 4507.0,
+        "to_s": 5331.8
+      }
+    ],
+    "judgement": "accepted",
+    "report_sha256": "4352ec699e7199e33351f71d05461120a5d810bdb77526a7bbd37e63d03e732f"
+  },
+  "con_ron": {
+    "started_utc": "2026-12-23T03:34:11+00:00",
+    "finished_utc": "2026-12-23T03:57:33+00:00",
+    "elapsed_s": 1402,
+    "exit_code": 0,
+    "sampled_peak_anonymous_GiB": 7.518,
+    "sampling_gaps": [],
+    "judgement": "accepted",
+    "declarations": 117921,
+    "workers": 2,
+    "verified": true
+  }
+}
