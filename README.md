@@ -2,11 +2,16 @@
 
 [Local website and API](docbuild/README.md) · [Independent statements](Challenge.lean) · [Main proofs](IntegralARC/MainTheorems.lean) · [Proof guide](docs/proofs/proof-route.md) · [Paper correspondence](docs/PAPER-CORRESPONDENCE.md) · [Verification](docs/VERIFICATION.md)
 
-This Lean 4 project formalizes Theorem A and Corollary B of
-[Haruhisa Enomoto's manuscript](docs/MANUSCRIPT.md) *An integral
-counterexample to the Auslander–Reiten conjecture*. It is intended for
-researchers in representation theory and homological algebra, in particular
-those studying self-orthogonal modules and the homological conjectures.
+This Lean 4 project formalizes the integral counterexample and its
+symmetric application in Haruhisa Enomoto’s *An integral algebra refuting the Auslander–Reiten conjecture over every base ring*
+([hexagon:2612.03817v1](https://hexagonmath.org/2612.03817v1), [PDF](https://hexagonmath.org/pdf/2612.03817v1)).
+The project is intended for researchers in representation theory and
+homological algebra, particularly those studying self-orthogonal modules.
+
+**Numbering.** The preprint calls these results Theorems A and C. The
+Lean files follow the [17 December draft](docs/MANUSCRIPT.md), where
+the symmetric result was Corollary B. The preprint’s Corollary B on
+little finitistic dimension lies outside this formalization.
 
 The Auslander–Reiten conjecture asks whether a finitely generated module
 `M` over an Artin algebra `Λ` must be projective when `Extⁱ(M,M)` and
@@ -32,7 +37,7 @@ unital ring map to the base ring, and gives the base ring a module structure.
 3. **Finite fields** · `finiteFieldRefutation`
    Over every finite field there is a finite-dimensional algebra and
    a finitely generated nonprojective module satisfying both vanishings.
-4. **Corollary B** · `symmetricTachikawaRefutation`
+4. **Theorem C (draft Corollary B)** · `symmetricTachikawaRefutation`
    A finite free symmetric ring `Σ` over ℤ has a rank-one augmentation
    module `S`. Over every nonzero commutative base it has infinite
    projective dimension and no positive self-Ext. Over fields it is
@@ -42,12 +47,12 @@ unital ring map to the base ring, and gives the base ring a module structure.
    dual. These conclusions give counterexamples to the two conjectures
    of Tachikawa and to the Nakayama conjecture.
 
-The manuscript uses right modules. In particular the opposite on `Γ`
-matters. Lean expresses infinite dominant dimension through an injective
-resolution with finitely generated projective terms. The symmetric ring
-is existentially quantified in Corollary B. Its proof uses the trivial
-extension of the ring from Theorem A. Theorem C, Corollary 6.1 and the
-Betti-number growth in Theorem 4.10 are outside the formalization.
+The paper uses right modules. Lean uses left modules, which accounts
+for the opposite on `Γ`. Lean expresses infinite dominant dimension
+through an injective resolution with finitely generated projective terms.
+The fourth statement asserts existence. Its proof takes the trivial
+extension of the ring from Theorem A. The [correspondence table](docs/PAPER-CORRESPONDENCE.md)
+explains the conventions and the scope of the four comparisons.
 
 ## Read the proof
 
@@ -88,9 +93,9 @@ all four without importing the challenge. The permitted axioms are
 use kernel evaluation. See [how to replay the proofs](docs/VERIFICATION.md)
 and the [dated check records](verification/README.md).
 
-Haruhisa Enomoto wrote the manuscript and directed the AI coding agents
-that wrote the formalization. Recorded tools include Claude Code with
-Claude Opus 5.5 and OpenAI Codex with GPT-6. No independent human review
+Haruhisa Enomoto directed the AI coding agents that wrote the formalization.
+Recorded tools include Claude Code with Claude Opus 5.5 and OpenAI Codex
+with GPT-6. No independent human review
 is recorded. The project adapts parts of the author's earlier six-vertex
 formalization and one Tau Ceti module. It also includes 91 unmodified
 Tau Ceti modules. See [provenance](PROVENANCE.md) and

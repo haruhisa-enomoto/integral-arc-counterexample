@@ -29,20 +29,21 @@ classification:
   msc2020: ["16E30", "16G10", "16E45", "16E10", "16D50"]
 
 sources:
-  - title: "An integral counterexample to the Auslander–Reiten conjecture"
+  - title: "An integral algebra refuting the Auslander–Reiten conjecture over every base ring"
     authors: ["Haruhisa Enomoto"]
     type: "paper"
-    location: >-
-      Unpublished manuscript, Round 1 revision of 17 December 2026,
-      paper/integral-arc-counterexample/main.tex in the author's research
-      repository at 936e858e40b24bd5810383458baacf058699af46. TeX and PDF
-      hashes are in docs/MANUSCRIPT.md.
+    id: "hexagon:2612.03817v1"
+    location: "https://hexagonmath.org/2612.03817v1"
+    license: "CC-BY-4.0"
     relationship: "formalizes"
     note: >-
-      Theorem A and Corollary B, with the two ARC consequences in the
-      introduction. The proof uses a twisted complex for the inverse in
-      Proposition 3.9, a pushout for the wedge and a scalar summand of
-      an endomorphism algebra for the final augmentation.
+      The four targets cover the examples of Theorems A and C (5.6 and 6.6)
+      and the ARC consequences in Corollaries 5.7 and 5.8.
+      The Lean files follow the 17 December draft, An integral counterexample
+      to the Auslander–Reiten conjecture. Its Corollary B corresponds to the
+      symmetric example in Theorem C of the preprint. See docs/MANUSCRIPT.md.
+      Hexagon credits Haruhisa Enomoto and reports primarily AI-generated
+      text and partial human understanding.
     author_endorsement: "participated"
 
 related_formalizations:
@@ -75,8 +76,9 @@ status:
     statements for left modules. Theorem A includes the degree-zero
     vanishing and injective simplicity over fields. The two ARC consequences
     concern every nonzero commutative ring and every finite field.
-    Corollary B includes the symmetric example and all three properties
-    of the fibres of the opposite endomorphism algebra over every field.
+    The fourth statement gives the symmetric example of Theorem C
+    and all three properties of the fibres of the opposite endomorphism
+    algebra over every field.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -100,16 +102,20 @@ automation:
 
 fidelity:
   divergences: >-
-    The manuscript uses right modules. Lean uses left modules and takes
+    The preprint uses right modules. Lean uses left modules and takes
     Γ isomorphic to the opposite of the endomorphism ring of Σ ⊕ S.
-    The statement for Corollary B is existential. Its proof takes Σ to
-    be the trivial extension of the witness to Theorem A. Infinite dominant
-    dimension is expressed by an injective resolution with finitely
+    Lean includes the field conclusion of Corollary 5.7 in its formulation
+    of Theorem A. The fourth statement asserts the existence of a symmetric
+    integral algebra with vanishing positive self-Ext of the augmentation
+    module over every nonzero commutative base. Its proof takes Σ to be the
+    trivial extension of the witness to Theorem A. The extra vanishing
+    into the symmetric regular module in Theorem 6.6 is outside the comparison.
+    Infinite dominant dimension is expressed by an injective resolution with finitely
     generated projective terms. The equivalence with the minimal-resolution
     convention in finite dimension is explained in docs/PAPER-CORRESPONDENCE.md
-    and is outside the compared statements. The wedge argument is specialized
-    to the augmentation line. Theorem C (Theorem 6.5), Corollary 6.1 and
-    the Betti-number growth in Theorem 4.10 are outside the formalization.
+    and is outside the compared statements. The proof uses a twisted complex
+    for the inverse and a pushout for the augmentation line. Corollary B
+    of the preprint (6.1) on little finitistic dimension is outside the scope.
 
 review:
   status: "unreviewed"
@@ -119,25 +125,25 @@ review:
 alignment:
   namespace: "IntegralARC"
   statements:
-    - source: "An integral counterexample to the Auslander–Reiten conjecture, Theorem A"
+    - source: "hexagon:2612.03817v1, Theorem A (5.6) and the simple injective module in Corollary 5.7"
       lean: "IntegralARC.Challenge.integralAugmentedRefutation"
       module: "Challenge"
       status: "proved"
       note: "Proved in Solution.lean from IntegralARC.integralAugmentedRefutation."
-    - source: "An integral counterexample to the Auslander–Reiten conjecture, introduction (every nonzero commutative ring)"
+    - source: "hexagon:2612.03817v1, Corollary 5.8, ARC over each nonzero commutative ring"
       lean: "IntegralARC.Challenge.commRingRefutation"
       module: "Challenge"
       status: "proved"
       note: "A consequence of Theorem A."
-    - source: "An integral counterexample to the Auslander–Reiten conjecture, introduction (every finite field)"
+    - source: "hexagon:2612.03817v1, Corollary 5.7, ARC restricted to finite fields"
       lean: "IntegralARC.Challenge.finiteFieldRefutation"
       module: "Challenge"
       status: "proved"
       note: "A consequence of the statement for commutative rings."
-    - source: "An integral counterexample to the Auslander–Reiten conjecture, Corollary B"
+    - source: "hexagon:2612.03817v1, Theorem C (6.6), existence of the symmetric and endomorphism algebras"
       lean: "IntegralARC.Challenge.symmetricTachikawaRefutation"
       module: "Challenge"
       status: "proved"
-      note: "Proved in Solution.lean from IntegralARC.symmetricTachikawaRefutation."
+      note: "This is the result labelled Corollary B in the draft and in the Lean docstrings."
 
 acknowledgements: "Lean, Mathlib, Tau Ceti and the Stacks Lean project."

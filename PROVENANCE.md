@@ -1,9 +1,11 @@
 # Provenance
 
-Haruhisa Enomoto wrote [the manuscript](docs/MANUSCRIPT.md) and directs
-and maintains this Lean formalization. The package concerns its eight-vertex
-projective-line construction. It makes no claim of priority for the
-mathematics or the formalization.
+Haruhisa Enomoto directs and maintains this Lean formalization. The
+[Hexagon preprint](https://hexagonmath.org/2612.03817v1) credits him and declares that
+the text was primarily AI-generated and that human checking and
+understanding cover part of the work. The [version notes](docs/MANUSCRIPT.md)
+identify the earlier draft used for the eight-vertex construction.
+The project makes no priority claim.
 
 ## Contributions
 

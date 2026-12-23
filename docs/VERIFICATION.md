@@ -13,10 +13,11 @@ library, which is independent of the challenge.
 | `integralAugmentedRefutation` | A single finite free augmented ring over ℤ with the properties of Theorem A after all nonzero commutative base changes |
 | `commRingRefutation` | The counterexample over each nonzero commutative ring |
 | `finiteFieldRefutation` | The finite-dimensional counterexample over each finite field |
-| `symmetricTachikawaRefutation` | The symmetric example and the opposite endomorphism algebra of Corollary B |
+| `symmetricTachikawaRefutation` | The symmetric example and the opposite endomorphism algebra of Theorem C (draft Corollary B) |
 
 The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
-See the [correspondence with the manuscript](PAPER-CORRESPONDENCE.md)
+See the [preprint and draft numbering](MANUSCRIPT.md) and the
+[correspondence with the manuscript](PAPER-CORRESPONDENCE.md)
 for differences of convention, alternative proofs and omissions.
 
 ## Reproduce the checks

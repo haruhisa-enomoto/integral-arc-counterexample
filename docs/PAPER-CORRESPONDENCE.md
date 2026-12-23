@@ -1,12 +1,16 @@
 # Correspondence with the paper
 
-The numbers are those of the revision in [MANUSCRIPT.md](MANUSCRIPT.md). Names are relative to the
-namespace `IntegralARC`. An entry in the last column identifies the main Lean
+The [version table](MANUSCRIPT.md) matches the four targets to
+[hexagon:2612.03817v1](https://hexagonmath.org/2612.03817v1). In particular, the symmetric
+application is Theorem C in the preprint. The detailed table below uses
+the **17 December draft** throughout, as do the Lean docstrings.
+
+Names are relative to the namespace `IntegralARC`. The last column gives the main Lean
 construction or result for that row. The four compared declarations are
 in [Challenge](../Challenge.lean) and [Solution](../Solution.lean).
 See also the [proof guide](proofs/proof-route.md).
 
-| Paper | Status | Lean |
+| 17 December draft | Status | Lean |
 | --- | --- | --- |
 | Theorem A | proved | `Challenge.integralAugmentedRefutation` |
 | Corollary B | proved | `Challenge.symmetricTachikawaRefutation` |
@@ -60,7 +64,11 @@ See also the [proof guide](proofs/proof-route.md).
 4. **Corollary B.** In the paper, `Σ` is the trivial extension of the ring `Δ` of Theorem A. The Lean
    statement asserts the existence of a symmetric `Σ` with the listed properties.
    The proof constructs the trivial extension from Theorem A and uses the
-   opposite endomorphism ring as explained in item 1.
+   opposite endomorphism ring as explained in item 1. In the notation
+   of Hexagon v1, Theorem 6.6 also states symmetry after every base change
+   and positive Ext vanishing into the symmetric regular module. The Lean
+   target specifies symmetry over ℤ and positive self-Ext vanishing after
+   every nonzero commutative base change.
 5. **Infinite dominant dimension.** The paper asks that all terms of the minimal injective resolution
    are projective. Lean asks for an exact sequence `0 → B → I₀ → I₁ → ⋯` whose terms are finitely
    generated, projective and injective. For finite-dimensional algebras the two conditions agree,
@@ -69,7 +77,7 @@ See also the [proof guide](proofs/proof-route.md).
 6. **Two more statements.** `CommRingRefutation` and `FiniteFieldRefutation` are consequences of
    Theorem A which the paper states in its introduction.
 
-## Not formalized
+## Draft statements outside the formalization
 
 - Theorem C (= Theorem 6.5) on orders and the Cohen–Macaulay Nakayama conjecture
 - Corollary 6.1 on modules of projective dimension `1, 2, …`

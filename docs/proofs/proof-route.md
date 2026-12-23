@@ -5,7 +5,8 @@ into three steps. A geometric construction gives a returning orbit.
 The orbit gives a module of infinite grade, so that every Ext group
 into the regular module vanishes, including Hom. A pushout and an
 endomorphism ring give Theorem A. Corollary B then follows from Theorem A
-with no further geometric input.
+with no further geometric input. This guide uses the 17 December draft’s
+numbering. Its Corollary B is [Theorem C in the preprint](../MANUSCRIPT.md).
 
 ## 1. Why the orbit returns
 
@@ -205,7 +206,7 @@ the Hom comparison for K. Iterating this
 gives descent in a single positive degree and ascent from two adjacent
 degrees. No flatness of the new base is assumed.
 
-## 6. Corollary B
+## 6. The symmetric application
 
 Let D be the integral dual and Σ = Δ ⋉ DΔ. For a Δ-lattice Z with
 no positive Ext into Δ use the lift

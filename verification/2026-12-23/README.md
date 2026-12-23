@@ -48,8 +48,9 @@ four `sorry` placeholders.
 ## Kernel replay
 
 The local and Palomar export lists agreed on 37 targets. The comparison
-covers Theorem A, its two specializations and Corollary B. We ran the
-checkers in sequence on the saved exports. The
+covers Theorem A, its two ARC consequences and the symmetric example
+of [Theorem C (draft Corollary B)](../../docs/MANUSCRIPT.md). We ran
+the checkers in sequence on the saved exports. The
 [original comparator report](lean-comparator.json) marks build and export
 steps as skipped because the command received both files. Statement
 comparison, the axiom check and Lean's kernel all returned success.
