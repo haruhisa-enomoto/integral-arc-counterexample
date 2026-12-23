@@ -58,5 +58,16 @@
     "declarations": 117921,
     "workers": 2,
     "verified": true
+  },
+  "nanoda": {
+    "started_utc": "2026-12-23T03:57:40+00:00",
+    "finished_utc": "2026-12-23T06:09:09+00:00",
+    "elapsed_s": 7889,
+    "exit_code": 0,
+    "sampled_peak_anonymous_GiB": 11.294,
+    "sampling_gaps": [],
+    "judgement": "accepted",
+    "advisory": true,
+    "threads": 4
   }
 }

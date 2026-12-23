@@ -107,12 +107,22 @@ The [dated records](../verification/README.md) identify the sources
 and the checks actually completed. Local replay does not exercise
 Palomar's protected build, time limits or editorial review.
 
-The standalone repository includes a manually triggered workflow pinned
-to [PalomarSubmission](https://github.com/PalomarRegistry/PalomarSubmission/tree/44e9b92236abf993fa0e97c7d01046bd661a8d61).
-It uses the full preflight with the `palomar-standard-v1` execution
-profile. A responsible maintainer or an authorized operator must select
-the matching relationship. A preflight does not submit the project to
-the registry. See the [submitter standard](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
+On the public standalone repository, run **Palomar preflight** in
+GitHub Actions on the revision intended for submission. Select the
+relationship that applies to the operator. The workflow calls
+[PalomarSubmission](https://github.com/PalomarRegistry/PalomarSubmission/tree/44e9b92236abf993fa0e97c7d01046bd661a8d61)
+in full mode with the `palomar-standard-v1` profile and `comparator.json`
+at the repository root. Check the commit and the verdict in the
+mechanical report. This workflow leaves submission to the maintainer.
+
+Memory is a practical concern. The
+[23 December measurements](../verification/2026-12-23/README.md)
+exceeded 17 GiB during the Lean comparison alone. The
+[submission instructions](https://submit.palomar-registry.org/llms.txt)
+normally require a passing report. They allow an exception if the
+only failure is that GitHub's runner ran out of memory or time.
+Palomar uses a larger machine for its own verification. See the
+[submitter standard](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md)
 for the separate review process.
 
 For source browsing and the generated Lean API, see the

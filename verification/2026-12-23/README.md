@@ -1,6 +1,6 @@
 # Local verification on 23 December 2026
 
-**Lean and con-ron both accepted the proof.** The advisory NanoDa result is pending.
+**Lean and con-ron both accepted the proof.** NanoDa also accepted the export.
 The source was standalone commit
 `469a4b7c487b639c8e1882430abb826efdf4c7c1`.
 We ran the checkers directly on the saved exports. The
@@ -11,7 +11,7 @@ editorial decision or registration for this revision.
 
 ## Source and build
 
-Lean, Lake and leanexport used `v4.37.0-rc1`.
+Lean, Lake, leanexport and NanoDa used `v4.37.0-rc1`.
 [PalomarSubmission at the pinned revision](https://github.com/PalomarRegistry/PalomarSubmission/tree/44e9b92236abf993fa0e97c7d01046bd661a8d61)
 selects con-ron from `v4.37.0-rc2` for this toolchain.
 The binary matched the SHA-256 in its
@@ -41,6 +41,7 @@ comparison, the axiom check and Lean's kernel all returned success.
 | --- | --- | ---: | ---: |
 | Lake comparator, including Lean’s kernel | Accepted all four targets | 7,628 s | 17.13 GiB |
 | con-ron with two workers | Accepted 117,921 declarations in verified mode | 1,402 s | 7.52 GiB |
+| NanoDa with four threads (advisory) | Accepted the same export | 7,889 s | 11.29 GiB |
 
 Memory is the sum of anonymous resident memory over each process tree.
 The sampler missed part of the Lean run, including minutes 75 to 89.
@@ -48,6 +49,10 @@ These observations on one machine may underestimate the true peaks.
 The [local record](local-replay.json) gives timings and digests.
 The [independent checker log](independent-kernels.log) gives the exit
 codes and the exact con-ron acceptance message.
+
+We let NanoDa finish locally. Its run took longer than the
+[30 minutes that Palomar allows for this advisory check](https://github.com/PalomarRegistry/PalomarSubmission/blob/44e9b92236abf993fa0e97c7d01046bd661a8d61/README.md).
+A hosted timeout at this stage would give a warning.
 
 As controls, Lean, con-ron and NanoDa accepted a small valid proof and
 rejected an ill-typed one. Both con-ron stack settings were tested.
