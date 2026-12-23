@@ -69,5 +69,58 @@
     "judgement": "accepted",
     "advisory": true,
     "threads": 4
+  },
+  "local_rebuild": {
+    "source_commit": "768c0894bf9b3c046a6242aefc9be9d4f76bbc62",
+    "source_tree": "27ec5849fbfec8caa6c1dcce24379bc398d91ac3",
+    "environment": "Local Bubblewrap sandbox with no network, LEAN_NUM_THREADS=12",
+    "initial_build_cache": "Mathlib and dependencies only",
+    "compiled_modules": {
+      "IntegralARC": 571,
+      "Solution": 1,
+      "Challenge": 1,
+      "TauCeti": 91,
+      "Stacks": 406
+    },
+    "solution_build": {
+      "started_utc": "2026-12-23T04:07:33+00:00",
+      "finished_utc": "2026-12-23T06:26:14+00:00",
+      "elapsed_s": 8321,
+      "exit_code": 0,
+      "sampled_peak_anonymous_GiB": 20.2,
+      "lake_jobs_including_cache_hits": 10829,
+      "project_warning_lines": 8638,
+      "overlapped_local_nanoda": true
+    },
+    "challenge_build": {
+      "started_utc": "2026-12-23T06:26:14+00:00",
+      "finished_utc": "2026-12-23T06:26:17+00:00",
+      "elapsed_s": 3,
+      "exit_code": 0,
+      "sampled_peak_anonymous_GiB": 0.21,
+      "lake_jobs_including_cache_hits": 4185
+    },
+    "export_comparison": {
+      "started_utc": "2026-12-23T06:26:17+00:00",
+      "finished_utc": "2026-12-23T06:31:59+00:00",
+      "elapsed_s": 342,
+      "exit_code": 0,
+      "sampled_peak_anonymous_GiB": 5.08
+    },
+    "both_exports_byte_identical": true,
+    "axiom_audit": {
+      "started_utc": "2026-12-23T06:27:08+00:00",
+      "finished_utc": "2026-12-23T06:27:10+00:00",
+      "elapsed_s": 2,
+      "exit_code": 0,
+      "sampled_peak_anonymous_GiB": 0.31
+    },
+    "axiom_scan": {
+      "started_utc": "2026-12-23T06:27:10+00:00",
+      "finished_utc": "2026-12-23T06:28:18+00:00",
+      "elapsed_s": 68,
+      "exit_code": 0,
+      "sampled_peak_anonymous_GiB": 0.5
+    }
   }
 }

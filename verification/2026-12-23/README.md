@@ -1,7 +1,7 @@
 # Local verification on 23 December 2026
 
 **Lean and con-ron both accepted the proof.** NanoDa also accepted the export.
-The source was standalone commit
+The saved exports came from standalone commit
 `469a4b7c487b639c8e1882430abb826efdf4c7c1`.
 We ran the checkers directly on the saved exports. The
 [replay script](../../docs/VERIFICATION.md) now supports this operation
@@ -27,12 +27,29 @@ The [dependency inventory](../../VENDORED.md) gives the exact library revisions.
 | Full axiom scan | 82,579 project declarations and 3,387 Tau Ceti declarations in 663 modules. No other axioms. |
 | Independent challenge | Compiling against Lean, Mathlib and Mathlib's dependencies alone produced exactly the Lake challenge export. |
 
+## Rebuilding from source
+
+A fresh clone at `768c0894bf9b3c046a6242aefc9be9d4f76bbc62`
+had the same Lean files, build configuration and dependency pins. We
+ran `lake build Solution` and `lake build Challenge` in a local
+Bubblewrap sandbox with networking disabled and `LEAN_NUM_THREADS=12`.
+Only Mathlib and its dependencies supplied cached build files.
+Lake compiled 406 Stacks modules, all 91 included Tau Ceti modules,
+the 571 library modules and both entry points from source. The two
+axiom checks gave the same results. Both new exports matched the
+replayed files byte for byte.
+
+Building the solution took 8,321 seconds. The highest sampled
+anonymous memory for that build was 20.20 GiB. The separate NanoDa
+run overlapped part of the build. The build log includes linter and
+deprecation warnings. Only the independent challenge contains the
+four `sorry` placeholders.
+
 ## Kernel replay
 
 The local and Palomar export lists agreed on 37 targets. The comparison
-covers Theorem A, its two specializations and Corollary B. A second
-export after the dependency change matched the saved pair byte for byte.
-We replayed those files in sequence. The
+covers Theorem A, its two specializations and Corollary B. We ran the
+checkers in sequence on the saved exports. The
 [original comparator report](lean-comparator.json) marks build and export
 steps as skipped because the command received both files. Statement
 comparison, the axiom check and Lean's kernel all returned success.
@@ -46,7 +63,8 @@ comparison, the axiom check and Lean's kernel all returned success.
 Memory is the sum of anonymous resident memory over each process tree.
 The sampler missed part of the Lean run, including minutes 75 to 89.
 These observations on one machine may underestimate the true peaks.
-The [local record](local-replay.json) gives timings and digests.
+The [local record](local-replay.json) gives the build and replay timings
+and the input digests.
 The [independent checker log](independent-kernels.log) gives the exit
 codes and the exact con-ron acceptance message.
 

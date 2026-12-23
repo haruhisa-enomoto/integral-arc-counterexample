@@ -10,6 +10,7 @@ the adapted sources.
 Lean accepted the statements, permitted axioms and proofs for all four
 targets at `469a4b7c4`. The independent con-ron checker accepted all
 117,921 declarations. The advisory NanoDa replay also succeeded.
+A fresh offline build reproduced both exports byte for byte.
 See the [dated results and original reports](2026-12-23/README.md).
 Hosted verification and registration are separate steps.
 
