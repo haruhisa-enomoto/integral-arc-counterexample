@@ -2,13 +2,33 @@
 
 ## Upstream Lean dependencies
 
-Pinned in `lakefile.toml` and `lake-manifest.json` on Lean `v4.37.0-rc1`:
+The proof uses Lean `v4.37.0-rc1` and the following sources.
 
 | Dependency | Revision | Role |
 | --- | --- | --- |
 | Mathlib | `92ac5b105c40dbce136526a6fc8256d5ea58f558` | Module categories, Ext, projective dimension, tensor products, commutative algebra |
-| Tau Ceti | `f98bd9c3c208db35fc8f57a4d28b8c152fb83008` | Quiver path algebras, dense triangulated subcategories, biproducts |
+| Tau Ceti (local source package) | `f98bd9c3c208db35fc8f57a4d28b8c152fb83008` | Quiver path algebras, dense triangulated subcategories, biproducts |
 | AxiomMath/Stacks | `0fda22615cc667db43a1f335ab21abba659c976e` | DG modules, derived scalar extension, tensor–Hom adjunction, compactness, localization |
+
+### Tau Ceti
+
+The local package `vendor/TauCeti` contains the 91 modules imported
+transitively from [Tau Ceti at the revision above](https://github.com/TauCetiProject/TauCeti/tree/f98bd9c3c208db35fc8f57a4d28b8c152fb83008).
+The Lean files are unmodified and retain the contributors' copyright and
+author notices. They are covered by the [Apache License 2.0](LICENSE).
+The [source inventory](vendor/TauCeti/upstream.json) lists every path
+relative to the upstream repository, with its SHA-256 digest.
+`scripts/check-lean-sources.py` checks the inventory before replay.
+
+The local Lake configuration builds just these modules with the upstream
+Lean options and the same Mathlib as the proof. The upstream manifest pins
+`9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52`, at which the Stacks
+module `StacksFrontier.CategoryTheory.Functor.Derived.Shift.ValueShift`
+fails to elaborate. The project consequently includes the source subset
+and declares its Mathlib revision explicitly. The separate adaptation
+in `IntegralARC.Lift.QuiverDiagonalTerms` is listed below.
+
+### Documentation
 
 The separate documentation project pins doc-gen4 at
 `43c98922de00e9f215d2f3fe027cd2f99873212f` for Lean 4.37.0-rc1.

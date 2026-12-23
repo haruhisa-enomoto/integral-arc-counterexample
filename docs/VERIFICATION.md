@@ -46,12 +46,15 @@ module may have kept hidden.
 ### What each check establishes
 
 1. The source checker counts physical lines, checks module headers and
-   asks the pinned Lean compiler to parse every header. The generator
+   asks the pinned Lean compiler to parse every header. It checks the
+   [Tau Ceti files](../vendor/TauCeti/upstream.json) against their recorded
+   digests. The generator
    checks the independent challenge against the statement source and
    the four theorem declarations.
 2. The first axiom script queries exactly the four comparison targets.
-   The second checks that the umbrella loaded every library module,
-   then inspects every project declaration, including private ones.
+   The second requires every library module and all 91 included Tau Ceti
+   modules to be loaded. It inspects their declarations, including private
+   ones, and reports the two counts separately.
    Both load proof bodies in an ordinary Lean environment. The reports
    are in `.build-audit/axioms/`.
 3. The comparison script exports the two modules with the same targets.

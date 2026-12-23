@@ -92,7 +92,8 @@ Haruhisa Enomoto wrote the manuscript and directed the AI coding agents
 that wrote the formalization. Recorded tools include Claude Code with
 Claude Opus 5.5 and OpenAI Codex with GPT-6. No independent human review
 is recorded. The project adapts parts of the author's earlier six-vertex
-formalization and a Tau Ceti module. See [provenance](PROVENANCE.md) and
+formalization and one Tau Ceti module. It also includes 91 unmodified
+Tau Ceti modules. See [provenance](PROVENANCE.md) and
 [the inventory of reused code](VENDORED.md). No priority claim is made.
 
 Released under the [Apache License 2.0](LICENSE).

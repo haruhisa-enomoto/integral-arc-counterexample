@@ -3,6 +3,7 @@
 
 Scanner functions follow PalomarSubmission/scripts/source_requirements.py.
 """
+import hashlib
 import json
 import os
 import re
@@ -101,6 +102,20 @@ def confirm_headers(root: Path, files: list[Path]) -> None:
                 raise SystemExit(f"{relative}: imports the independent Challenge")
 
 
+def check_vendor(root: Path) -> None:
+    """Check the exact set and contents of the Lean files copied from Tau Ceti."""
+    package = root / "vendor/TauCeti"
+    expected = json.loads((package / "upstream.json").read_text())["sha256"]
+    actual = {
+        path.relative_to(package).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+        for path in (package / "TauCeti").rglob("*.lean")
+    }
+    if actual != expected:
+        changed = sorted(set(actual.items()) ^ set(expected.items()))
+        raise SystemExit(f"Tau Ceti source differs from its inventory at {changed[0][0]}")
+    print(f"Verified {len(actual)} Tau Ceti source digests")
+
+
 def main() -> int:
     root = Path(__file__).resolve().parents[1]
     failed = False
@@ -127,6 +142,7 @@ def main() -> int:
         return 1
     modules = [p for p in files if p.name != "lakefile.lean"]
     confirm_headers(root, modules)
+    check_vendor(root)
     print(f"Checked {len(files)} sources and parsed {len(modules)} module headers")
     return 0
 

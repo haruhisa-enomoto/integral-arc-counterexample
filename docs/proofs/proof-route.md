@@ -229,13 +229,68 @@ has projective-injective terms, and self-injectivity would force the
 augmentation line to be projective. See the
 [final application](../../IntegralARC/Applications/Symmetric.lean).
 
-## How the finite identities are checked
+## Why the two diagonal comparisons work
 
-Each of the two bimodule comparisons in Step 1 is specified on 121
-generators. Some values use extra letters with prescribed differentials.
-The [step construction](../../IntegralARC/Kernel/Ladder.lean) supplies
-them by solving closed systems in contractible complexes. Closedness
-alone would not justify their existence.
+For Proposition 3.9 fix any commutative base ring. Write A for the DG
+algebra of the eight-vertex diagram and U, V for its two localizations.
+In this step D(A) denotes the derived category of right DG modules.
+The successor S is a V–U bimodule and the predecessor
+P is a U–V bimodule. Both are finite twisted complexes on the right. The
+[composition formula](../../IntegralARC/ProjectiveLine/DivisionCore.lean)
+for derived Hom reduces the two composites to the following cases.
+
+| Localization B | Composite bimodule M | Comparison in Lean |
+| --- | --- | --- |
+| U | P ⊗ᴸ_V S | [`exists_psIdBimMap`](../../IntegralARC/ProjectiveLine/PSBim.lean) |
+| V | S ⊗ᴸ_U P | [`exists_spIdBimMap`](../../IntegralARC/ProjectiveLine/SPBim.lean) |
+
+In both rows we use the **same** [predecessor](../../IntegralARC/ProjectiveLine/PredStrict.lean).
+We want the endofunctor represented by M to be the identity. Since
+A → B is a homological epimorphism, restriction from D(B) to D(A)
+is fully faithful. Thus it suffices to identify the functors after
+restriction. A quasi-isomorphism between M and B as A–B bimodules,
+possibly through a common resolution, gives that identification.
+
+### The vertex maps and their compatibility
+
+Let Q be the [small resolution of the diagonal](../../IntegralARC/Crossing/DiagRes.lean)
+of A. A map Q ⊗_A B → M is specified by eight degree-zero cycles
+xᵢ ∈ eᵢ M eᵢ and one term for each of the 121 arrows. Here eᵢ is the
+vertex idempotent. For a from i to j we need h(a) ∈ eⱼ M eᵢ of degree
+|a| − 1.
+For a closed arrow the equation is
+
+    d(h(a)) = xⱼ a − a xᵢ.
+
+For a general arrow the differential of a also contributes. In the
+notation of `P1IdBimMap` the equation becomes
+
+    d(h(a)) = xⱼ a − a xᵢ − ∑_b (∂_b d(a)) · h(b).
+
+The sum uses the Fox derivative. For every occurrence of b in a path of
+d(a), the parts of the path on either side act on h(b), with the graded
+signs. This equation is precisely the condition that the bimodule map
+commute with the differential on the arrow generator of Q.
+
+At vertex i the induced comparison is represented by the map
+eᵢ B → eᵢ M taking eᵢ to xᵢ. The cone of each of these eight maps
+is acyclic. Since the vertex idempotents are orthogonal and sum to one,
+the comparison is a quasi-isomorphism. The arrow equations let us use
+this conclusion for bimodules, hence for functors.
+[`p1Comp_rHom_iso_id_of_idBimMap`](../../IntegralARC/ProjectiveLine/DivisionCore.lean)
+is the common criterion. [Proposition 3.9](../../IntegralARC/Crossing/SuccEquiv.lean)
+applies it once to each row of the table.
+
+### Solving the equations in blocks
+
+The formulas for the h(a) use auxiliary elements with prescribed
+differentials. A closed right hand side need not be a boundary. Instead,
+the [step construction](../../IntegralARC/Kernel/Ladder.lean) groups the
+unknowns into rows or columns in a complex with a contraction H. The
+identity dH + Hd = 1 turns every cycle z into the boundary d(Hz).
+This solves a whole system at once, including the compatibility between
+its entries. Starting with the known elements, `Ladder.climb` repeats
+this argument and substitutes explicit values as they become available.
 
 The remaining tests are identities of noncommutative polynomials.
 A proved normalization procedure preserves their values. Larger

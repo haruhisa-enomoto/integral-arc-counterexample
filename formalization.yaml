@@ -65,8 +65,9 @@ related_formalizations:
     relationship: "adapts"
     note: >-
       The proof uses path algebras of quivers and their resolutions, at
-      development commit f98bd9c3c208db35fc8f57a4d28b8c152fb83008. One module
-      is ported. See VENDORED.md.
+      development commit f98bd9c3c208db35fc8f57a4d28b8c152fb83008. The
+      local Lake package contains 91 unchanged Lean modules with a shared
+      Mathlib pin. One further module is adapted. See VENDORED.md.
 
 status:
   scope: >-

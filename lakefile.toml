@@ -8,8 +8,7 @@ rev = "0fda22615cc667db43a1f335ab21abba659c976e"
 
 [[require]]
 name = "TauCeti"
-git = "https://github.com/TauCetiProject/TauCeti"
-rev = "f98bd9c3c208db35fc8f57a4d28b8c152fb83008"
+path = "vendor/TauCeti"
 
 [[require]]
 name = "mathlib"

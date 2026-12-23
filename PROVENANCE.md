@@ -31,9 +31,10 @@ The relevant source revisions are
 `05a0b3ca6a971f68d3c2c5e0f2ec1f6df35be3ce`.
 
 The package uses Lean 4.37.0-rc1, Mathlib, Tau Ceti and AxiomMath/Stacks.
-[VENDORED.md](VENDORED.md) lists the exact pins and the adapted modules,
-including the Tau Ceti port. The [module index](verification/module-origins.json)
-gives the same inventory by file. The separate API documentation project
+[VENDORED.md](VENDORED.md) lists the exact pins and distinguishes the
+[91 unchanged Tau Ceti modules](vendor/TauCeti/upstream.json) from the
+[adapted modules](verification/module-origins.json), which include a
+separate port of a Tau Ceti construction. The separate API documentation project
 uses doc-gen4. Only Mathlib is imported by the independent statement.
 
 ## Finite identities

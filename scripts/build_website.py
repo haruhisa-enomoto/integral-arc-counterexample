@@ -75,7 +75,8 @@ def page_links(markdown, source_files):
             href = "license.txt"
         elif target.startswith("IntegralARC/") and (ROOT / target).is_dir():
             href = "api.html#" + target.split("/")[1].lower()
-        elif target.startswith("verification/") and Path(target).suffix in {".json", ".log"}:
+        elif (target == "vendor/TauCeti/upstream.json" or
+              target.startswith("verification/") and Path(target).suffix in {".json", ".log"}):
             out = SITE / target
             out.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / target, out)
@@ -156,13 +157,18 @@ def module_list(modules, api):
 def dependencies():
     packages = json.loads((ROOT / "lake-manifest.json").read_text())["packages"]
     for package in packages:
-        local = ROOT / ".lake/packages" / package["name"].strip("«»")
-        remote = package["url"].removesuffix(".git") + "/blob/" + package["rev"]
-        yield local, remote
+        if package["type"] == "path":
+            local = ROOT / package["dir"]
+            source = json.loads((local / "upstream.json").read_text())
+        else:
+            local = ROOT / ".lake/packages" / package["name"].strip("«»")
+            source = package
+        remote = source["url"].removesuffix(".git") + "/blob/" + source["rev"]
+        yield local, remote, source.get("adapted", {})
     lean = Path(subprocess.check_output(["lean", "--print-prefix"], cwd=ROOT, text=True).strip())
     rev = (ROOT / "lean-toolchain").read_text().strip().split(":")[-1]
     for nested in ("", "/lake"):
-        yield lean / "src/lean" / nested.lstrip("/"), f"https://github.com/leanprover/lean4/blob/{rev}/src{nested}"
+        yield lean / "src/lean" / nested.lstrip("/"), f"https://github.com/leanprover/lean4/blob/{rev}/src{nested}", {}
 
 
 def copy_api(modules):
@@ -211,8 +217,8 @@ def copy_api(modules):
                 redirects[target] = None
                 if not (dest / target).exists() and target.endswith(".html"):
                     src = target.removesuffix(".html") + ".lean"
-                    for local, remote in roots:
-                        if (local / src).is_file():
+                    for local, remote, adapted in roots:
+                        if (local / src).is_file() or src in adapted:
                             redirects[target] = remote + "/" + src
                             break
             return f'href="{escape(redirects[target])}"' if redirects[target] else match[0]

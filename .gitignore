@@ -3,3 +3,4 @@
 __pycache__/
 /docbuild/.lake/
 /_site/
+/vendor/TauCeti/.lake/

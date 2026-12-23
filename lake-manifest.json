@@ -15,15 +15,13 @@
    "configFile": "lakefile.lean"
   },
   {
-   "url": "https://github.com/TauCetiProject/TauCeti",
-   "type": "git",
-   "subDir": null,
+   "type": "path",
    "scope": "",
-   "rev": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008",
    "name": "TauCeti",
    "manifestFile": "lake-manifest.json",
-   "inputRev": "f98bd9c3c208db35fc8f57a4d28b8c152fb83008",
    "inherited": false,
+   "dir": "vendor/TauCeti",
+   "copy": false,
    "configFile": "lakefile.toml"
   },
   {
